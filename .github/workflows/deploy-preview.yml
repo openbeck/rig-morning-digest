@@ -1,0 +1,40 @@
+name: Deploy digest preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      html_base64:
+        description: Base64-encoded self-contained HTML to publish as index.html
+        required: true
+        type: string
+
+permissions:
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Prepare the one-page site
+        env:
+          HTML_BASE64: ${{ inputs.html_base64 }}
+        run: |
+          mkdir site
+          printf '%s' "$HTML_BASE64" | base64 --decode > site/index.html
+          test -s site/index.html
+          grep -qi '<html' site/index.html
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
