@@ -1,8 +1,9 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
+closed: 2026-11-30
 ---
 
 # Morning digest
@@ -77,3 +78,17 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| # | Issue | Blocked by | Worker | Closed |
+|---|-------|-----------|--------|--------|
+| 1 | [Read and aggregate a night run log](https://github.com/openbeck/rig-morning-digest/issues/1) | — | OpenCode harness · GPT-6 Luna · normal | 2026-11-30 |
+| 2 | [Render GET /digest/:night](https://github.com/openbeck/rig-morning-digest/issues/2) | #1 | OpenCode harness · GPT-6 Luna · default | 2026-11-30 |
+| 3 | [Add GET /api/digest/:night](https://github.com/openbeck/rig-morning-digest/issues/3) | #1 | OpenCode harness · GPT-6 Luna · default | 2026-11-30 |
+| 4 | [Link nightly digests from the status board](https://github.com/openbeck/rig-morning-digest/issues/4) | #1 | OpenCode harness · GPT-6 Luna · default | 2026-11-30 |
+| 5 | [Test the digest routes](https://github.com/openbeck/rig-morning-digest/issues/5) | #1 | OpenCode harness · GPT-6 Luna · default | 2026-11-30 |
+| 6 | [Publish the review preview](https://github.com/openbeck/rig-morning-digest/issues/6) | #1–#5 | OpenCode harness · GPT-6 Luna · normal | 2026-11-30 |
+| 7 | [Remove the marker and archive the plan](https://github.com/openbeck/rig-morning-digest/issues/7) | #6 | OpenCode harness · GPT-6 Luna · normal | 2026-11-30 |
+
+The reviewer saw the marked preview and requested that the lane marker be removed before final submission.
